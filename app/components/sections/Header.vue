@@ -2,7 +2,9 @@
 const props = defineProps<{ section: { id: string, props: Record<string, any> } }>()
 const p = computed(() => props.section.props)
 const store = useRhStore()
-const { menu, editing } = useRhSite()
+const { menu, editing, page } = useRhSite()
+const route = useRoute()
+const over = computed(() => page(route.path)?.sections?.[0]?.type === 'hero')
 const company = useRhCompany()
 const logo = computed(() => p.value.logoImage || store.value?.logoUrl || '')
 const name = computed(() => company.text(p.value.logo) || store.value?.name || '')
@@ -11,7 +13,7 @@ const external = computed(() => /^https?:\/\//.test(p.value.ctaLink || ''))
 </script>
 
 <template>
-  <header class="t-header">
+  <header class="t-header" :class="{ 't-header--over': over, 't-header--open': open }">
     <div class="t-wrap t-header__row">
       <NuxtLink to="/" class="t-logo" :aria-label="name">
         <img v-if="logo" class="t-logo__img" :src="logo" :alt="name">

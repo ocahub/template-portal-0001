@@ -1,7 +1,7 @@
 {
   "id": "template-portal-0001",
   "name": "Portal 0001 · Imóveis da região",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "description": "Site de portal de imóveis (da plataforma): busca, vitrines de todas as imobiliárias participantes, categorias, bairros, a lista das imobiliárias e o convite para anunciar.",
   "cover": "preview.png",
   "screenshot": "preview-full.jpg",
@@ -16,6 +16,14 @@
   ],
   "theme": {
     "palettes": [
+      {
+        "id": "grafite",
+        "label": "Grafite",
+        "primary": "#171b1a",
+        "accent": "#5b7a72",
+        "soft": "#e8e9e4",
+        "ink": "#171b1a"
+      },
       {
         "id": "oceano",
         "label": "Oceano",
@@ -50,6 +58,13 @@
       }
     ],
     "fonts": [
+      {
+        "id": "contemporanea",
+        "label": "Contemporânea",
+        "display": "'Host Grotesk', system-ui, sans-serif",
+        "body": "'Host Grotesk', system-ui, sans-serif",
+        "weight": 400
+      },
       {
         "id": "classica",
         "label": "Clássica",
@@ -107,7 +122,7 @@
       "type": "hero",
       "label": "Destaque com busca",
       "group": "Topo",
-      "description": "Foto grande, título e a busca de imóveis com filtros rápidos.",
+      "description": "Foto grande com uma palavra gigante atrás dos prédios, título e a busca de imóveis.",
       "skeleton": [
         "@image @center eyebrow title:lg text:1 search chips:4"
       ],
@@ -116,6 +131,27 @@
           "key": "image",
           "label": "Imagem de fundo",
           "type": "image"
+        },
+        {
+          "key": "word",
+          "label": "Palavra gigante",
+          "type": "text",
+          "optional": true,
+          "help": "Aparece atrás dos prédios. Ex.: BALNEÁRIO."
+        },
+        {
+          "key": "wordShort",
+          "label": "Palavra no celular",
+          "type": "text",
+          "optional": true,
+          "help": "Curta, 2 ou 3 letras. Ex.: BC."
+        },
+        {
+          "key": "cutout",
+          "label": "Recorte da frente (PNG ou WebP transparente)",
+          "type": "image",
+          "optional": true,
+          "help": "Do mesmo tamanho da imagem de fundo, só com o que fica na frente da palavra. Trocou a foto? Troque ou tire o recorte."
         },
         {
           "key": "eyebrow",
@@ -687,6 +723,12 @@
           "type": "image"
         },
         {
+          "key": "image2",
+          "label": "Segunda imagem",
+          "type": "image",
+          "optional": true
+        },
+        {
           "key": "title",
           "label": "Título",
           "type": "text"
@@ -718,6 +760,18 @@
             "value": "10",
             "label": "nova legenda"
           }
+        },
+        {
+          "key": "button",
+          "label": "Texto do botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "link",
+          "label": "Link do botão",
+          "type": "text",
+          "optional": true
         }
       ]
     },
@@ -893,6 +947,12 @@
       ],
       "fields": [
         {
+          "key": "image",
+          "label": "Imagem de fundo",
+          "type": "image",
+          "optional": true
+        },
+        {
           "key": "title",
           "label": "Título",
           "type": "text"
@@ -964,10 +1024,10 @@
       "ctaLink": "/#anuncie"
     },
     "hero": {
-      "image": "/_template/img/mar-1.svg",
-      "eyebrow": "Imóveis na sua cidade",
-      "title": "Encontre o imóvel certo para você",
-      "subtitle": "Apartamentos, casas e lançamentos das melhores imobiliárias da região, em uma busca só.",
+      "image": "/_template/img/bc/orla.webp",
+      "eyebrow": "",
+      "title": "Alto padrão, de frente para o mar",
+      "subtitle": "Apartamentos, coberturas e casas selecionados pelas imobiliárias da região.",
       "ops": [
         "VENDA",
         "LOCACAO"
@@ -983,10 +1043,13 @@
           "label": "Piscina"
         }
       ],
-      "stat": "Imóveis de várias imobiliárias, em uma busca só"
+      "stat": "",
+      "cutout": "/_template/img/bc/orla-predios.webp",
+      "word": "BALNEÁRIO",
+      "wordShort": "BC"
     },
     "banner": {
-      "image": "/_template/img/mar-2.svg",
+      "image": "/_template/img/bc/amanhecer.webp",
       "title": "Frente mar",
       "subtitle": "Acordar com a vista do mar todos os dias.",
       "button": "Ver imóveis frente mar",
@@ -1027,19 +1090,19 @@
       "subtitle": "Escolha a região e veja o que está disponível.",
       "items": [
         {
-          "image": "/_template/img/mar-2.svg",
+          "image": "/_template/img/bc/varanda.webp",
           "name": "Centro",
           "link": "/imoveis?bairro=Centro"
         },
         {
-          "image": "/_template/img/jardim-2.svg",
-          "name": "Bairro 2",
-          "link": "/imoveis"
+          "image": "/_template/img/bc/barra-sul.webp",
+          "name": "Barra Sul",
+          "link": "/imoveis?bairro=Barra Sul"
         },
         {
-          "image": "/_template/img/predio-2.svg",
-          "name": "Bairro 3",
-          "link": "/imoveis"
+          "image": "/_template/img/bc/praia-brava.webp",
+          "name": "Praia Brava",
+          "link": "/imoveis?bairro=Praia Brava"
         }
       ]
     },
@@ -1062,7 +1125,7 @@
       ]
     },
     "about": {
-      "image": "/_template/img/predio-3.svg",
+      "image": "/_template/img/bc/deck.webp",
       "title": "Sobre nós",
       "text": "Escreva aqui sobre o portal: a região, as imobiliárias participantes e como funciona.",
       "stats": [
@@ -1074,7 +1137,10 @@
           "value": "10",
           "label": "imobiliárias"
         }
-      ]
+      ],
+      "image2": "/_template/img/bc/varanda.webp",
+      "button": "",
+      "link": ""
     },
     "text": {
       "title": "Sobre o portal",
@@ -1127,13 +1193,14 @@
       "text": "Anuncie seus imóveis no portal e receba os contatos de quem procura imóvel na região.",
       "button": "Quero anunciar",
       "link": "",
-      "note": ""
+      "note": "",
+      "image": "/_template/img/bc/piscina.webp"
     }
   },
   "defaults": {
     "theme": {
-      "palette": "oceano",
-      "fonts": "classica"
+      "palette": "grafite",
+      "fonts": "contemporanea"
     },
     "pages": [
       {
