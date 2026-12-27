@@ -1,6 +1,6 @@
 {
   "name": "template-portal-0001",
-  "version": "1.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "description": "Template de site de portal de imóveis da plataforma (00047): busca e vitrines de todas as imobiliárias participantes, com o @ocahub/kit no modo portal e seções editáveis no painel (SysAdmin)",

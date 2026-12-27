@@ -1,7 +1,7 @@
 {
   "id": "template-portal-0001",
   "name": "Portal 0001 · Imóveis da região",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Site de portal de imóveis (da plataforma): busca, vitrines de todas as imobiliárias participantes, categorias, bairros, a lista das imobiliárias e o convite para anunciar.",
   "cover": "preview.png",
   "screenshot": "preview-full.jpg",
@@ -98,6 +98,27 @@
           "type": "image",
           "optional": true,
           "help": "Sem imagem, vale o logotipo da loja; sem ele, o nome em texto."
+        },
+        {
+          "key": "logoLight",
+          "label": "Logo clara (para fundo escuro)",
+          "type": "image",
+          "optional": true,
+          "help": "Usada sobre a foto da abertura e no rodapé. Sem ela, vale a logo normal."
+        },
+        {
+          "key": "icon",
+          "label": "Ícone da aba do navegador",
+          "type": "image",
+          "optional": true,
+          "help": "Quadrado. Sem ele, vale o logotipo da loja."
+        },
+        {
+          "key": "shareImage",
+          "label": "Imagem de compartilhamento",
+          "type": "image",
+          "optional": true,
+          "help": "Aparece ao enviar o link no WhatsApp (1200 x 630, até 300 KB). A imagem escolhida em Loja › SEO tem prioridade."
         },
         {
           "key": "logo",
@@ -1019,6 +1040,9 @@
   "sectionDefaults": {
     "header": {
       "logoImage": "",
+      "logoLight": "",
+      "icon": "",
+      "shareImage": "",
       "logo": "{empresa}",
       "cta": "Anuncie no portal",
       "ctaLink": "/#anuncie"
