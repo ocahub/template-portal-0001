@@ -4,7 +4,7 @@ const p = computed(() => props.section.props)
 </script>
 
 <template>
-  <section class="t-sec t-soft">
+  <section class="t-sec">
     <div class="t-wrap">
       <div class="t-head">
         <div>
@@ -13,9 +13,10 @@ const p = computed(() => props.section.props)
         </div>
       </div>
       <div class="t-cities">
-        <NuxtLink v-for="(it, i) in p.items" :key="i" class="t-city" :to="it.link || '/imoveis'" :style="bg(it.image, OVERLAY.bottom)">
+        <NuxtLink v-for="(it, i) in p.items" :key="i" class="t-city" :to="it.link || '/imoveis'" :class="`t-city--${Number(i) % 4}`">
+          <img v-if="it.image" :src="it.image" :alt="it.name" loading="lazy">
           <RhText :path="`items.${i}.name`" :value="it.name" ph="Bairro" />
-          <small>Ver imóveis →</small>
+          <small>Ver imóveis</small>
         </NuxtLink>
       </div>
     </div>

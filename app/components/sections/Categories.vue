@@ -4,8 +4,8 @@ const p = computed(() => props.section.props)
 </script>
 
 <template>
-  <section class="t-sec t-soft">
-    <div class="t-wrap">
+  <section class="t-sec">
+    <div class="t-wrap t-split">
       <div class="t-head">
         <div>
           <RhText tag="h2" class="t-h2" path="title" :value="p.title" ph="Título" />
