@@ -5,7 +5,8 @@ const store = useRhStore()
 const company = useRhCompany()
 const { global, menu } = useRhSite()
 const header = computed(() => global('header')?.props ?? {})
-const logo = computed(() => header.value.logoImage || store.value?.logoUrl || '')
+// O rodape e escuro: a logo clara, se houver.
+const logo = computed(() => header.value.logoLight || header.value.logoImage || store.value?.logoUrl || '')
 const name = computed(() => company.text(header.value.logo) || store.value?.name || '')
 </script>
 
